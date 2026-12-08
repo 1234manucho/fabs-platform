@@ -151,7 +151,7 @@ def deploy(project_id, deployment_id):
                 labels={
                     'traefik.enable': 'true',
                     f'traefik.http.routers.project-{project.id}.rule':
-                        f'Host(`{project.domain}`)',
+                        f'Host(`{project.domain}`) || Host(`www.{project.domain}`)',
                     f'traefik.http.routers.project-{project.id}.entrypoints': 'websecure',
                     f'traefik.http.routers.project-{project.id}.tls.certresolver':
                         'letsencrypt',

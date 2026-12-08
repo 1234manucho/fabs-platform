@@ -14,7 +14,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    networks: [internal]
+    networks: [internal, traefik]
     restart: unless-stopped
 
   traefik:
