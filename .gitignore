@@ -2,3 +2,7 @@
 *.bak
 *.chunks
 __pycache__/
+__init__.py
+templates/*.bak
+templates/*.conflicted
+templates/*.pre_fix
