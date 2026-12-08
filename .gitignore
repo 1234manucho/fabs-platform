@@ -6,3 +6,8 @@ __init__.py
 templates/*.bak
 templates/*.conflicted
 templates/*.pre_fix
+tmp/
+project-12-base.html
+project-overrides/
+control-plane/app/templates/*.bak*
+control-plane/app/templates/*.save*
