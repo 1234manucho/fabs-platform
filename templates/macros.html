@@ -6,5 +6,40 @@
 {% macro badge(status) %}<span class="badge badge-{{ status }}">{{ status_labels.get(status,status.replace('_',' ').title()) }}</span>{% endmacro %}
 {% macro empty(title,description,link='',label='') %}<div class="empty">{{ icon('box') }}<h3>{{ title }}</h3><p>{{ description }}</p>{% if link %}<a href="{{ link }}" class="btn btn-primary">{{ label }} {{ icon('arrow') }}</a>{% endif %}</div>{% endmacro %}
 {% macro shipment_table(items,admin=false) %}<div class="table-scroll"><table><thead><tr><th>Shipment</th><th>Route</th><th>Service</th><th>Status</th><th>Created</th><th></th></tr></thead><tbody>{% for s in items %}<tr><td><strong class="mono">{{ s.tracking }}</strong><small>{{ s.packages|length }} package(s)</small></td><td>{{ s.origin.city }}, {{ s.origin.country }}<small>to {{ s.destination.city }}, {{ s.destination.country }}</small></td><td>{{ services[s.service] }}</td><td>{{ badge(s.status) }}</td><td>{{ s.created_at|datefmt }}</td><td><a class="text-link" href="{{ url_for('admin.shipment' if admin else 'shipment_detail',public_id=s.public_id) }}">{{ 'Manage' if admin else 'View' }} {{ icon('arrow') }}</a></td></tr>{% endfor %}</tbody></table></div>{% endmacro %}
-{# compatibility alias: old base.html exposed fx_icon; keep callers working #}
-{% macro fx_icon(name) %}{{ icon(name) }}{% endmacro %}
+
+{% macro fx_icon(name, class_name='fx-icon') -%}
+<svg class="{{ class_name }}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {% if name == 'arrow' %}<path d="M4 12h15m-6-6 6 6-6 6"/>
+  {% elif name == 'up-right' %}<path d="M5 19 19 5M6 5h13v13"/>
+  {% elif name == 'chevron' %}<path d="m6 9 6 6 6-6"/>
+  {% elif name == 'menu' %}<path d="M4 6h16M4 12h16M4 18h16"/>
+  {% elif name == 'close' %}<path d="m6 6 12 12M18 6 6 18"/>
+  {% elif name == 'check' %}<path d="m5 12 4 4L19 6"/>
+  {% elif name == 'plus' %}<path d="M12 5v14M5 12h14"/>
+  {% elif name == 'search' %}<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>
+  {% elif name == 'sourcing' %}<circle cx="9" cy="9" r="5"/><path d="m13 13 5 5M3 19h8M3 22h12M19 3v6M16 6h6"/>
+  {% elif name == 'ship' %}<path d="M4 16 2 12l10-4 10 4-2 4M6 10V5h12v5M10 5V2h4v3M12 8v9M2 20c2 2 4-2 6 0s4-2 6 0 4-2 8 0"/>
+  {% elif name == 'plane' %}<path d="m21 3-7 18-3-8-8-3 18-7Zm0 0L11 13"/>
+  {% elif name == 'warehouse' %}<path d="m3 9 9-6 9 6v12H3V9Zm4 12V11h10v10M7 15h10M7 18h10"/>
+  {% elif name == 'shield' %}<path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/>
+  {% elif name == 'layers' %}<path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/>
+  {% elif name == 'truck' %}<path d="M2 5h12v12H2V5Zm12 4h4l4 4v4h-8M17 9v4h5"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>
+  {% elif name == 'globe' %}<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6h14M5 18h14"/>
+  {% elif name == 'pin' %}<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>
+  {% elif name == 'box' %}<path d="m12 3 9 5-9 5-9-5 9-5ZM3 8v9l9 5 9-5V8M12 13v9M7.5 5.5l9 5"/>
+  {% elif name == 'user' %}<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+  {% elif name == 'mail' %}<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>
+  {% elif name == 'phone' %}<path d="m8 3 2 5-3 2a14 14 0 0 0 7 7l2-3 5 2v4c-9 2-19-8-18-17h5Z"/>
+  {% elif name == 'clock' %}<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+  {% elif name == 'calculator' %}<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h1M15 11h1M8 15h1M15 15h1M8 19h1M15 19h1"/>
+  {% elif name == 'document' %}<path d="M14 2H5v20h14V7l-5-5ZM14 2v5h5M8 12h8M8 16h8"/>
+  {% else %}<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>{% endif %}
+</svg>
+{%- endmacro %}
+
+{% macro fx_brand(footer=false) -%}
+<a class="fx-brand{{ ' fx-brand--footer' if footer else '' }}" href="{{ url_for('index') }}" aria-label="FabsExpress home">
+  <img src="{{ url_for('static', filename='images/mark.svg') }}" width="42" height="42" alt="">
+  <span><span class="fx-wordmark">Fabs<span>Express</span></span><span class="fx-brand-caption">BY FABS DATA WAREHOUSE</span></span>
+</a>
+{%- endmacro %}
